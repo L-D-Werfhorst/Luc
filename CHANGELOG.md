@@ -41,6 +41,16 @@ De besturing is overgezet van de Panel PC naar een aparte PLC met bedieningssche
 
 - **CANopen, vergelijking** — Bij 1 Mbit/s traden een RPDO-time-out (F8291) en een CAN-busfout (W8183) op. Bij de test op 500 kbit/s verdween de RPDO-time-out. De definitieve bussnelheid is niet vastgelegd.
 
+## 11-12-2026
+
+### FG-encoder via de PLC · commitdatum
+
+- **Aanleiding** — De ACOPOS kan de FG-encoder op de lokale X2X-bus van de PLC niet rechtstreeks als netwerkencoder uitlezen.
+- **Wijziging** — Met `Conf.Sepa.General.EncoderViaPlc` ingeschakeld zet de PLC verschillen in de tellerstand om naar millimeters (80 telstappen per mm). De onderste invoerband van de separator volgt de virtuele as `gVAxSeInBot`. De standaardwaarde `FALSE` behoudt de bestaande POWERLINK-route.
+- **Diagnose** — Alarm 147 meldt ook een mislukte initialisatie van de netwerkencoder. Voor de virtuele as geldt een opstartlimiet van 20 seconden.
+- **Afbakening** — De I/O-koppeling, asconfiguratie en POWERLINK-instellingen vallen buiten deze commit. De pdf bevestigt geen PLC-transfer of machinetest op 11 december. Zie ook de [melding van 17 december](#17-12-2026).
+- **Bron** — [Volledige wijziging ae22bb3e met codeverschillen](docs/hardware/ae22bb3e_FG-encoder-via-PLC.pdf) · 9 bestanden, 235 regels toegevoegd en 1 verwijderd.
+
 ## 14-12-2026
 
 - **Taakplanning** — `Task class idle time` is gewijzigd van 6.400 naar 3.200 µs. Rond deze wijziging daalde de gemeten belasting van circa 85% naar circa 65%, met een piek van 68%. De 85% is de meting vlak voor de wijziging, los van de eerste machinetest.
